@@ -1,0 +1,340 @@
+/* =============================================
+   App.css – Component Styles
+   Weekly Checkpoint 3 – IA730001
+   Aesthetic: Editorial stationery / warm vintage
+   ============================================= */
+
+/* ── Layout ── */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 60px;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(196,68,28,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 90%, rgba(74,103,65,0.06) 0%, transparent 60%),
+    var(--cream);
+}
+
+/* ── Header ── */
+.shop-header {
+  text-align: center;
+  padding: 56px 24px 36px;
+  max-width: 560px;
+  width: 100%;
+}
+
+.header-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  border: 1px solid var(--rust);
+  padding: 4px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.shop-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(48px, 8vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.shop-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(26,20,16,0.45);
+  letter-spacing: 0.05em;
+}
+
+/* ── Cart Container ── */
+.cart-container {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.cart-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(26,20,16,0.45);
+}
+
+.item-count {
+  background: var(--rust);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ── Item List ── */
+.item-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 36px 36px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.18s ease;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.item-row.selected {
+  background: rgba(196,68,28,0.03);
+}
+
+/* Checkbox */
+.item-checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.item-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  background: white;
+  flex-shrink: 0;
+}
+
+.item-checkbox:checked + .checkbox-custom {
+  background: var(--rust);
+  border-color: var(--rust);
+}
+
+.item-checkbox:checked + .checkbox-custom::after {
+  content: '✓';
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Emoji */
+.item-emoji {
+  font-size: 20px;
+  text-align: center;
+}
+
+/* Item info */
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.item-unit-price {
+  font-size: 11px;
+  color: rgba(26,20,16,0.4);
+}
+
+/* Quantity selector */
+.qty-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.qty-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(26,20,16,0.35);
+}
+
+.qty-select {
+  width: 58px;
+  padding: 5px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  appearance: none;
+  text-align: center;
+}
+
+.qty-select:not(:disabled):hover {
+  border-color: var(--rust);
+}
+
+.qty-select:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Line total */
+.line-total {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 52px;
+  text-align: right;
+  color: rgba(26,20,16,0.25);
+  transition: color 0.2s;
+}
+
+.line-total.active {
+  color: var(--sage);
+}
+
+/* ── Cart Footer ── */
+.cart-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(26,20,16,0.02);
+}
+
+.live-summary {
+  font-size: 13px;
+  color: rgba(26,20,16,0.5);
+  font-weight: 400;
+}
+
+.total-btn {
+  background: var(--ink);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.total-btn:hover:not(:disabled) {
+  background: var(--rust);
+  transform: translateY(-1px);
+}
+
+.total-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.total-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Total Display Panel ── */
+.total-display {
+  padding: 24px;
+  border-top: 2px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  animation: slideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.total-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+
+.total-amount {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.total-currency {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  opacity: 0.6;
+}
+
+.total-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 16px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+
+.breakdown-row span:last-child {
+  font-weight: 600;
+  color: white;
+}

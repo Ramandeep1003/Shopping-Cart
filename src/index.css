@@ -1,0 +1,41 @@
+/* =============================================
+   index.css – Global Reset & Base Styles
+   Weekly Checkpoint 3 – IA730001
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #F5F0E8;
+  --ink: #1A1410;
+  --rust: #C4441C;
+  --sage: #4A6741;
+  --gold: #B8860B;
+  --light-rust: #F4E8E3;
+  --border: rgba(26,20,16,0.15);
+  --shadow: 0 4px 24px rgba(26,20,16,0.10);
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+input, select, button {
+  font-family: inherit;
+}
